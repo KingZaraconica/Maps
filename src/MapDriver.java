@@ -28,14 +28,23 @@ public class MapDriver {
             String firstName = scanner.nextLine();
             String secondName = scanner.nextLine();
 
-            // TODO 4: Connect both regions, using one Node object per region.
-            Node first = null;
-            Node second = null;
+            Node first = find(start, firstName);
+            clearVisited(start);
+            if (first == null) first = new Node(firstName);
 
+            Node second = null;
+            if (secondName.equals(firstName)) {
+                second = first;
+            } else {
+                second = find(start, secondName);
+                clearVisited(start);
+                if (second == null) second = new Node(secondName);
+            }
+            if (first != second) {
+               if (!first.neighbors.contains(second)) first.neighbors.add(second);
+               if (!second.neighbors.contains(first)) second.neighbors.add(first);
+            }
             if (start == null) start = first;
-        }
-        return start;
-    }
 
     public static void printColors(Node current) {
         // TODO 5: Use recursion to print each region once: name: color -> neighbors.
