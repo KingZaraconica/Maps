@@ -1,9 +1,16 @@
-
+import java.util.Scanner;
 public class MapDriver {
-    public static Node find(Node current, String name) {
-        // TODO 2: Return the named reachable Node, or null.
-        return null;
+   public static Node find(Node current, String name) {
+    if (current == null) return null;
+    if (current.visited) return null;
+    current.visited = true;
+    if (current.name.equals(name)) return current;
+    for (Node neighbor : current.neighbors) {
+        Node result = find(neighbor, name);
+        if (result != null) return result;
     }
+    return null;
+}
 
     public static void clearVisited(Node current) {
         // TODO 3: Clear search visit marks throughout the graph, starting from current.
@@ -12,9 +19,9 @@ public class MapDriver {
     public static Node build(MAP map) {
         Node start = null;
         while (map.hasNext()) {
-            // TODO 1: Read the next connection line and store both region names.
-            String firstName = null;
-            String secondName = null;
+            Scanner scanner = new Scanner(System.in);
+            String firstName = scanner.nextLine();
+            String secondName = scanner.nextLine();
 
             // TODO 4: Connect both regions, using one Node object per region.
             Node first = null;
