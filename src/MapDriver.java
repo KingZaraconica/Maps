@@ -13,7 +13,12 @@ public class MapDriver {
 }
 
     public static void clearVisited(Node current) {
-        // TODO 3: Clear search visit marks throughout the graph, starting from current.
+       if (current == null) return;
+       if (!current.visited) return;
+       current.visited = false;
+       for (Node neighbor : current.neighbors) {
+          clearVisited(neighbor);
+       }
     }
 
     public static Node build(MAP map) {
