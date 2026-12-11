@@ -47,8 +47,19 @@ public class MapDriver {
             if (start == null) start = first;
 
     public static void printColors(Node current) {
-        // TODO 5: Use recursion to print each region once: name: color -> neighbors.
-    }
+       if (current == null) return;
+       if (current.visited) return;
+       current.visited = true;
+       System.out.print(current.name + ": " + current.color + " ->");
+       for (Node neighbor : current.neighbors) {
+          System.out.print(" " + neighbor.name);
+       }
+       System.out.println();
+
+       for (Node neighbor : current.neighbors) {
+          printColors(neighbor);
+       }
+   }
 
     /** Supplied driver. Complete only the numbered TODOs above and in Solver.java. */
     public static void main(String[] args) {
